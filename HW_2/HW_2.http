@@ -1,0 +1,56 @@
+@HW_2_HostAddress = https://localhost:7260
+
+// Видача всіх книг
+GET {{HW_2_HostAddress}}/api/books
+
+###
+
+// Видача тільки книги 3
+GET {{HW_2_HostAddress}}/api/books/3
+
+###
+
+// Bad Request, не вказано назву книги
+GET {{HW_2_HostAddress}}/api/books/search
+
+###
+
+// Тільки title, без author
+GET {{HW_2_HostAddress}}/api/books/search?title=h
+
+###
+
+// title і author
+GET {{HW_2_HostAddress}}/api/books/search?title=h&author=ray
+
+###
+
+// Додати книгу 4
+POST {{HW_2_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "The Silver Eye",
+  "author": "Scott Cowton",
+  "year": 2017
+}
+
+###
+
+// Змінити інформацію про книгу 4
+PUT {{HW_2_HostAddress}}/api/books/4
+Content-Type: application/json
+
+{
+  "id": 4,
+  "title": "HelloWorld(\"print\")",
+  "author": "Sub",
+  "year": 1999
+}
+
+###
+
+// Видалити книгу 4
+DELETE {{HW_2_HostAddress}}/api/books/4
+
+###
